@@ -57,7 +57,7 @@ The last step reruns `Game Modes Are Available` separately after the full suite.
 - Agents must use existing code as much as possible. Game logic must not be rewritten.
 - Reuse `Tuomari` for scoring and `Tekoaly` / `TekoalyParannettu` for opponent behavior.
 - Valid web moves are `k`, `p`, and `s`.
-- A game ends as soon as either player reaches five wins; draws do not count toward the target.
+- A game ends as soon as either player reaches three wins with at least two-win difference; draws do not count toward the target.
 - Keep the CLI flow in `src/index.py` and `src/kps.py`; put Flask routes and browser state in `src/web.py`.
 - Web templates belong in `src/templates/` and static assets in `src/static/`.
 - Robot Framework web tests live in `tests/web_game.robot` and exercise the running Flask app over HTTP.
