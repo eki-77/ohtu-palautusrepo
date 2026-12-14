@@ -5,8 +5,8 @@ from tekoaly_parannettu import TekoalyParannettu
 class KiviSaksetPaperi:
     def pelaa(self):
         tuomari = Tuomari()
-        self.tekoaly = Tekoaly()
-        self.parempitekoaly = TekoalyParannettu(10)
+        #self.tekoaly = Tekoaly()
+        #self.parempitekoaly = TekoalyParannettu(10)
         
         ekan_siirto = self._ensimmaisen_siirto()
         tokan_siirto = self._toisen_siirto(ekan_siirto)

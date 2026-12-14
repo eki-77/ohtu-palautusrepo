@@ -13,7 +13,7 @@ from kps import KPSPelaajaVsPelaaja
 
 
 class KiviSaksetPaperiTest(unittest.TestCase):
-    def test_peli_loppuu_kun_johto_on_kolme_voittoa_ja_kaksi_voittoa(self):
+    def test_peli_jatkuu_3_2_tilanteesta_ja_loppuu_4_2_tilanteessa(self):
         peli = KPSPelaajaVsPelaaja()
         syotteet = [
             "k", "s",
@@ -29,4 +29,5 @@ class KiviSaksetPaperiTest(unittest.TestCase):
             peli.pelaa()
 
         self.assertEqual(syote.call_count, 12)
+        self.assertIn("Pelitilanne: 3 - 2", tuloste.getvalue())
         self.assertIn("Pelitilanne: 4 - 2", tuloste.getvalue())
