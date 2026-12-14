@@ -12,6 +12,15 @@ Game Modes Are Available
     Should Contain    ${response.text}    Tavallinen tekoaly
     Should Contain    ${response.text}    Parannettu tekoaly
 
+Result Area Is Reserved Before First Move
+    Start Game    tekoaly
+    ${page}=    GET On Session    game    /
+    Should Contain    ${page.text}    <section class="tulos" aria-live="polite">
+    Should Contain    ${page.text}    class="tulos-paikka" aria-hidden="true"
+    ${styles}=    GET On Session    game    /static/style.css
+    Should Contain    ${styles.text}    .tulos {
+    Should Contain    ${styles.text}    min-height: 8rem;
+
 Basic AI Round Updates Score And Shows Loss
     Start Game    tekoaly
     &{form}=    Create Dictionary    siirto=k

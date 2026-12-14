@@ -31,8 +31,8 @@
           <p>Tasapelit: {{ pelitila.tuomari.tasapelit }}</p>
         </section>
 
-        {% if pelitila.tuomari.onko_peli_loppunut() %}
-          <section class="tulos" aria-live="polite">
+        <section class="tulos" aria-live="polite">
+          {% if pelitila.tuomari.onko_peli_loppunut() %}
             <h2>
               {% if pelitila.tuomari.ekan_pisteet >= pelitila.tuomari.VOITTOON_TARVITTAVAT_PISTEET %}
                 Ensimmäinen pelaaja voitti pelin!
@@ -40,16 +40,11 @@
                 Toinen pelaaja voitti pelin!
               {% endif %}
             </h2>
-          </section>
-        {% endif %}
-
-        {% if pelitila.pending_ekan_siirto is not none %}
-          <section class="ohje">
+          {% endif %}
+          {% if pelitila.pending_ekan_siirto is not none %}
             <h2>Toisen pelaajan vuoro</h2>
             <p>Ensimmäisen pelaajan valinta on piilotettu.</p>
-          </section>
-        {% elif pelitila.viimeisin_tulos %}
-          <section class="tulos" aria-live="polite">
+          {% elif pelitila.viimeisin_tulos %}
             <h2>
               {% if pelitila.viimeisin_tulos == "tasapeli" %}
                 Tasapeli
@@ -64,8 +59,10 @@
               -
               {{ siirtot[pelitila.viimeinen_tokan_siirto] }}
             </p>
-          </section>
-        {% endif %}
+          {% else %}
+            <p class="tulos-paikka" aria-hidden="true">&nbsp;</p>
+          {% endif %}
+        </section>
 
         {% if not pelitila.tuomari.onko_peli_loppunut() %}
           <form action="{{ url_for('tee_siirto') }}" method="post" class="valinnat">

@@ -49,6 +49,19 @@ button:focus-visible {
   margin: 1rem 0;
 }
 
+.tulos {
+  box-sizing: border-box;
+  min-height: 8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.tulos h2,
+.tulos p {
+  margin: 0.25rem 0;
+}
+
 .virhe {
   color: #b91c1c;
   font-weight: 700;
