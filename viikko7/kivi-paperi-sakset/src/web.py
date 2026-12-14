@@ -44,23 +44,16 @@ def _hae_pelitila():
     return pelitila_id, _pelitilat.get(pelitila_id)
 
 
-def _voittaja(eka, toka):
-    if eka == toka:
-        return "tasapeli"
-    if (
-        (eka == "k" and toka == "s")
-        or (eka == "s" and toka == "p")
-        or (eka == "p" and toka == "k")
-    ):
-        return "eka"
-    return "toka"
-
-
 def _tallenna_siirrot(pelitila, eka, toka):
     pelitila.tuomari.kirjaa_siirto(eka, toka)
     pelitila.viimeinen_ekan_siirto = eka
     pelitila.viimeinen_tokan_siirto = toka
-    pelitila.viimeisin_tulos = _voittaja(eka, toka)
+    if pelitila.tuomari._tasapeli(eka, toka):
+        pelitila.viimeisin_tulos = "tasapeli"
+    elif pelitila.tuomari._eka_voittaa(eka, toka):
+        pelitila.viimeisin_tulos = "eka"
+    else:
+        pelitila.viimeisin_tulos = "toka"
 
 
 @app.route("/")

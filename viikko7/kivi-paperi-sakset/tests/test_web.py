@@ -33,6 +33,14 @@ class WebPeliTest(unittest.TestCase):
 
         self.assertEqual(vastaus.status_code, 200)
         self.assertIn("Pelitilanne: 0 - 1".encode(), vastaus.data)
+        self.assertIn("Toinen pelaaja voitti".encode(), vastaus.data)
+
+    def test_pelaaja_voittaa_ja_tuloksen_naytetaan(self):
+        self.aloita("tekoaly")
+
+        vastaus = self.client.post("/siirto", data={"siirto": "s"}, follow_redirects=True)
+
+        self.assertIn("Ensimmäinen pelaaja voitti".encode(), vastaus.data)
 
     def test_parannettu_tekoaly_aloittaa_kivella(self):
         self.aloita("parannettu_tekoaly")
@@ -41,6 +49,7 @@ class WebPeliTest(unittest.TestCase):
 
         self.assertEqual(vastaus.status_code, 200)
         self.assertIn("Tasapelit: 1".encode(), vastaus.data)
+        self.assertIn("Tasapeli".encode(), vastaus.data)
 
     def test_kaksinpeli_odottaa_toisen_pelaajan_siirtoa(self):
         self.aloita("kaksinpeli")
@@ -71,7 +80,6 @@ class WebPeliTest(unittest.TestCase):
         self.assertEqual(vastaus.status_code, 200)
         self.assertEqual(len(web._pelitilat), 0)
         self.assertIn("Valitse pelitila".encode(), vastaus.data)
-
 
 if __name__ == "__main__":
     unittest.main()
