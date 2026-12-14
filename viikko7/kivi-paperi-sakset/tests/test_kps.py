@@ -13,13 +13,20 @@ from kps import KPSPelaajaVsPelaaja
 
 
 class KiviSaksetPaperiTest(unittest.TestCase):
-    def test_peli_loppuu_kun_ensimmainen_pelaaja_saa_viisi_voittoa(self):
+    def test_peli_loppuu_kun_johto_on_kolme_voittoa_ja_kaksi_voittoa(self):
         peli = KPSPelaajaVsPelaaja()
-        syotteet = ["k", "s"] * 5
+        syotteet = [
+            "k", "s",
+            "p", "s",
+            "p", "k",
+            "k", "p",
+            "k", "s",
+            "p", "k",
+        ]
         tuloste = io.StringIO()
 
         with patch("builtins.input", side_effect=syotteet) as syote, redirect_stdout(tuloste):
             peli.pelaa()
 
-        self.assertEqual(syote.call_count, 10)
-        self.assertIn("Pelitilanne: 5 - 0", tuloste.getvalue())
+        self.assertEqual(syote.call_count, 12)
+        self.assertIn("Pelitilanne: 4 - 2", tuloste.getvalue())

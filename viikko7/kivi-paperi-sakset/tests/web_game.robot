@@ -7,7 +7,7 @@ Test Teardown     End Game
 *** Test Cases ***
 Game Modes Are Available
     ${response}=    GET On Session    game    /
-    Should Contain    ${response.text}    viiteen voittoon
+    Should Contain    ${response.text}    vähintään kolmeen voittoon
     Should Contain    ${response.text}    Ihminen vs. ihminen
     Should Contain    ${response.text}    Tavallinen tekoaly
     Should Contain    ${response.text}    Parannettu tekoaly
@@ -58,28 +58,43 @@ Ending Game Returns To Mode Selection
     ${response}=    POST On Session    game    /lopeta
     Should Contain    ${response.text}    Valitse pelitila
 
-First Player Wins After Five Wins And Further Moves Are Rejected
+First Player Wins After Three Wins And Further Moves Are Rejected
     Start Game    tekoaly
-    FOR    ${move}    IN    s    k    p    s    k
+    FOR    ${move}    IN    s    k    p
         &{form}=    Create Dictionary    siirto=${move}
         ${response}=    POST On Session    game    /siirto    data=${form}
     END
-    Should Contain    ${response.text}    Pelitilanne: 5 - 0
+    Should Contain    ${response.text}    Pelitilanne: 3 - 0
     Should Contain    ${response.text}    Ensimmäinen pelaaja voitti pelin!
     Should Not Contain    ${response.text}    name="siirto"
     &{form}=    Create Dictionary    siirto=k
     ${rejected}=    POST On Session    game    /siirto    data=${form}    expected_status=any
     Should Be Equal As Integers    ${rejected.status_code}    400
-    Should Contain    ${rejected.text}    Pelitilanne: 5 - 0
+    Should Contain    ${rejected.text}    Pelitilanne: 3 - 0
 
-Second Player Wins After Five Wins
+Second Player Wins After Three Wins
     Start Game    tekoaly
-    FOR    ${move}    IN    k    p    s    k    p
+    FOR    ${move}    IN    k    p    s
         &{form}=    Create Dictionary    siirto=${move}
         ${response}=    POST On Session    game    /siirto    data=${form}
     END
-    Should Contain    ${response.text}    Pelitilanne: 0 - 5
+    Should Contain    ${response.text}    Pelitilanne: 0 - 3
     Should Contain    ${response.text}    Toinen pelaaja voitti pelin!
+    Should Not Contain    ${response.text}    name="siirto"
+
+A Three To Two Score Is Not Enough To End The Game
+    Start Game    tekoaly
+    FOR    ${move}    IN    s    p    p    k    k
+        &{form}=    Create Dictionary    siirto=${move}
+        ${response}=    POST On Session    game    /siirto    data=${form}
+    END
+    Should Contain    ${response.text}    Pelitilanne: 3 - 2
+    Should Not Contain    ${response.text}    voitti pelin!
+    Should Contain    ${response.text}    name="siirto"
+    &{form}=    Create Dictionary    siirto=p
+    ${response}=    POST On Session    game    /siirto    data=${form}
+    Should Contain    ${response.text}    Pelitilanne: 4 - 2
+    Should Contain    ${response.text}    Ensimmäinen pelaaja voitti pelin!
     Should Not Contain    ${response.text}    name="siirto"
 
 *** Keywords ***
