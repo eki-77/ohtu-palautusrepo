@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kivi-Paperi-Sakset</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main>
+      <h1>Kivi-Paperi-Sakset</h1>
+
+      {% if virhe %}
+        <p class="virhe" role="alert">{{ virhe }}</p>
+      {% endif %}
+
+      {% if pelitila is none %}
+        <section>
+          <h2>Valitse pelitila</h2>
+          <form action="{{ url_for('aloita_peli') }}" method="post" class="valinnat">
+            {% for tunnus, nimi in moodit.items() %}
+              <button type="submit" name="moodi" value="{{ tunnus }}">{{ nimi }}</button>
+            {% endfor %}
+          </form>
+        </section>
+      {% else %}
+        <section class="tilanne">
+          <p><strong>Pelitila:</strong> {{ moodit[pelitila.moodi] }}</p>
+          <p>Pelitilanne: {{ pelitila.tuomari.ekan_pisteet }} - {{ pelitila.tuomari.tokan_pisteet }}</p>
+          <p>Tasapelit: {{ pelitila.tuomari.tasapelit }}</p>
+        </section>
+
+        {% if pelitila.pending_ekan_siirto is not none %}
+          <section class="ohje">
+            <h2>Toisen pelaajan vuoro</h2>
+            <p>Ensimmäisen pelaajan valinta on piilotettu.</p>
+          </section>
+        {% elif pelitila.viimeisin_tulos %}
+          <section class="tulos" aria-live="polite">
+            <h2>
+              {% if pelitila.viimeisin_tulos == "tasapeli" %}
+                Tasapeli
+              {% elif pelitila.viimeisin_tulos == "eka" %}
+                Ensimmäinen pelaaja voitti
+              {% else %}
+                Toinen pelaaja voitti
+              {% endif %}
+            </h2>
+            <p>
+              {{ siirtot[pelitila.viimeinen_ekan_siirto] }}
+              -
+              {{ siirtot[pelitila.viimeinen_tokan_siirto] }}
+            </p>
+          </section>
+        {% endif %}
+
+        <form action="{{ url_for('tee_siirto') }}" method="post" class="valinnat">
+          {% for tunnus, nimi in siirtot.items() %}
+            <button type="submit" name="siirto" value="{{ tunnus }}">{{ nimi }}</button>
+          {% endfor %}
+        </form>
+
+        <form action="{{ url_for('lopeta_peli') }}" method="post">
+          <button type="submit" class="lopeta">Lopeta peli</button>
+        </form>
+      {% endif %}
+    </main>
+  </body>
+</html>

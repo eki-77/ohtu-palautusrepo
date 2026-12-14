@@ -1,0 +1,61 @@
+:root {
+  color: #1f2933;
+  background: #f4f7fb;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.valinnat {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+button {
+  min-height: 3.5rem;
+  border: 2px solid #2563eb;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  color: #1d4ed8;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover,
+button:focus-visible {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.tilanne,
+.tulos,
+.ohje {
+  border: 1px solid #d6deea;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  padding: 0.75rem;
+  margin: 1rem 0;
+}
+
+.virhe {
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.lopeta {
+  border-color: #64748b;
+  color: #334155;
+  min-height: 2.75rem;
+}
