@@ -7,6 +7,7 @@ Test Teardown     End Game
 *** Test Cases ***
 Game Modes Are Available
     ${response}=    GET On Session    game    /
+    Should Contain    ${response.text}    viiteen voittoon
     Should Contain    ${response.text}    Ihminen vs. ihminen
     Should Contain    ${response.text}    Tavallinen tekoaly
     Should Contain    ${response.text}    Parannettu tekoaly
@@ -47,6 +48,30 @@ Ending Game Returns To Mode Selection
     Start Game    tekoaly
     ${response}=    POST On Session    game    /lopeta
     Should Contain    ${response.text}    Valitse pelitila
+
+First Player Wins After Five Wins And Further Moves Are Rejected
+    Start Game    tekoaly
+    FOR    ${move}    IN    s    k    p    s    k
+        &{form}=    Create Dictionary    siirto=${move}
+        ${response}=    POST On Session    game    /siirto    data=${form}
+    END
+    Should Contain    ${response.text}    Pelitilanne: 5 - 0
+    Should Contain    ${response.text}    Ensimmäinen pelaaja voitti pelin!
+    Should Not Contain    ${response.text}    name="siirto"
+    &{form}=    Create Dictionary    siirto=k
+    ${rejected}=    POST On Session    game    /siirto    data=${form}    expected_status=any
+    Should Be Equal As Integers    ${rejected.status_code}    400
+    Should Contain    ${rejected.text}    Pelitilanne: 5 - 0
+
+Second Player Wins After Five Wins
+    Start Game    tekoaly
+    FOR    ${move}    IN    k    p    s    k    p
+        &{form}=    Create Dictionary    siirto=${move}
+        ${response}=    POST On Session    game    /siirto    data=${form}
+    END
+    Should Contain    ${response.text}    Pelitilanne: 0 - 5
+    Should Contain    ${response.text}    Toinen pelaaja voitti pelin!
+    Should Not Contain    ${response.text}    name="siirto"
 
 *** Keywords ***
 Start Game

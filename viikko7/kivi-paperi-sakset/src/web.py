@@ -110,6 +110,14 @@ def tee_siirto():
             pelitila=None,
             virhe="Aloita peli ensin.",
         ), 400
+    if pelitila.tuomari.onko_peli_loppunut():
+        return render_template(
+            "peli.html",
+            moodit=MOODIT,
+            siirtot=SIIRTOT,
+            pelitila=pelitila,
+            virhe="Peli on jo päättynyt. Aloita uusi peli.",
+        ), 400
     if siirto not in SIIRTOT:
         return render_template(
             "peli.html",

@@ -9,6 +9,7 @@
   <body>
     <main>
       <h1>Kivi-Paperi-Sakset</h1>
+      <p>Ensimmäinen viiteen voittoon päässyt pelaaja voittaa pelin.</p>
 
       {% if virhe %}
         <p class="virhe" role="alert">{{ virhe }}</p>
@@ -29,6 +30,18 @@
           <p>Pelitilanne: {{ pelitila.tuomari.ekan_pisteet }} - {{ pelitila.tuomari.tokan_pisteet }}</p>
           <p>Tasapelit: {{ pelitila.tuomari.tasapelit }}</p>
         </section>
+
+        {% if pelitila.tuomari.onko_peli_loppunut() %}
+          <section class="tulos" aria-live="polite">
+            <h2>
+              {% if pelitila.tuomari.ekan_pisteet >= pelitila.tuomari.VOITTOON_TARVITTAVAT_PISTEET %}
+                Ensimmäinen pelaaja voitti pelin!
+              {% else %}
+                Toinen pelaaja voitti pelin!
+              {% endif %}
+            </h2>
+          </section>
+        {% endif %}
 
         {% if pelitila.pending_ekan_siirto is not none %}
           <section class="ohje">
@@ -54,11 +67,13 @@
           </section>
         {% endif %}
 
-        <form action="{{ url_for('tee_siirto') }}" method="post" class="valinnat">
-          {% for tunnus, nimi in siirtot.items() %}
-            <button type="submit" name="siirto" value="{{ tunnus }}">{{ nimi }}</button>
-          {% endfor %}
-        </form>
+        {% if not pelitila.tuomari.onko_peli_loppunut() %}
+          <form action="{{ url_for('tee_siirto') }}" method="post" class="valinnat">
+            {% for tunnus, nimi in siirtot.items() %}
+              <button type="submit" name="siirto" value="{{ tunnus }}">{{ nimi }}</button>
+            {% endfor %}
+          </form>
+        {% endif %}
 
         <form action="{{ url_for('lopeta_peli') }}" method="post">
           <button type="submit" class="lopeta">Lopeta peli</button>
